@@ -243,8 +243,8 @@ struct alignas(64) BufferBlock {
 class BufferPoolBase {
 public:
     BufferPoolBase(size_t block_size, size_t total_blocks) : bs_(block_size) {
-        storage_.reserve(total_blocks);
-        backing_.reserve(total_blocks * block_size);
+        storage_.resize(total_blocks);
+        backing_.resize(total_blocks * block_size);
         for (size_t i = 0; i < total_blocks; ++i){
             storage_.emplace_back(std::make_unique<BufferBlock>());
         }
@@ -1507,7 +1507,7 @@ private:
             fprintf(stderr, str);
             assert(0);
         }
-        
+
         conns.erase(conn->fd);
         cpool_.release_ref(conn);
     }
